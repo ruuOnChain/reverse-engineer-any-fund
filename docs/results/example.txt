@@ -1,0 +1,34 @@
+==============================================================================
+  Multi-strategy   2015-08 to 2025-12   REPLICABLE
+==============================================================================
+  over cash: 16.9% a year, vol 7.0%, Sharpe 2.39 (t=7.1), worst drawdown -8%
+
+  - A clone built only from past data reproduces most of this fund's monthly
+    swings.
+  - Known ingredients explain 87% of the monthly variance. In scrambled
+    returns the same search almost always finds nothing (p=0.003).
+  - carry_directional: weight +0.19 (t=9.0), 16% of the variance. Chosen in
+    43% of resampled histories, its family in 100%. Hard to tell apart from
+    carry_ranked.
+  - time_series_momentum: weight +0.25 (t=8.5), 15% of the variance. Chosen
+    in 74% of resampled histories, its family in 82%. Hard to tell apart
+    from channel_breakout, ewma_crossover.
+  - stock_momentum: weight +0.24 (t=9.3), 12% of the variance. Chosen in 83%
+    of resampled histories, its family in 91%. Hard to tell apart from
+    residual_momentum.
+  - value: weight +0.21 (t=10.2), 11% of the variance. Chosen in 96% of
+    resampled histories, its family in 96%.
+  - pca_residuals: weight +0.17 (t=6.7), 9% of the variance. Chosen in 91%
+    of resampled histories, its family in 100%.
+  - pairs_trading: weight +0.25 (t=9.3), 9% of the variance. Chosen in 99%
+    of resampled histories, its family in 100%.
+  - quality: weight +0.20 (t=5.9), 7% of the variance. Chosen in 90% of
+    resampled histories, its family in 90%.
+  - earnings_drift: weight +0.21 (t=6.4), 6% of the variance. Chosen in 73%
+    of resampled histories, its family in 73%.
+  - Out of sample (7.3 years) the clone reproduces 82% of the variance,
+    correlation 0.93.
+  - The fund beat its clone by 4.6% a year (t=4.0). That part is skill,
+    luck, cheaper trading, or an ingredient we do not know.
+
+  The truth: time_series_momentum, carry_ranked, value, quality, stock_momentum, pca_residuals, pairs_trading, earnings_drift, short_volatility

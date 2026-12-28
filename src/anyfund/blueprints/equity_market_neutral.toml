@@ -1,0 +1,29 @@
+name = "Equity market neutral"
+description = "Slow stock factors, balanced by risk, with no intended market exposure."
+allocator = "risk budget"
+target_vol = 0.08
+max_gross = 6.0
+
+[fees]
+management = 0.015
+performance = 0.20
+
+[[sleeve]]
+use = "value"
+share = 0.25
+
+[[sleeve]]
+use = "quality"
+share = 0.2
+
+[[sleeve]]
+use = "stock_momentum"
+share = 0.2
+
+[[sleeve]]
+use = "residual_momentum"
+share = 0.15
+
+[[sleeve]]
+use = "low_beta"
+share = 0.2

@@ -1,0 +1,25 @@
+name = "Long-biased equity"
+description = "The classic stock picker: mostly market, plus value, quality and a tilt to winners."
+allocator = "fixed"
+target_vol = 0.0
+max_gross = 4.0
+
+[fees]
+management = 0.015
+performance = 0.20
+
+[[sleeve]]
+use = "basket:stock"
+share = 0.6
+
+[[sleeve]]
+use = "value"
+share = 0.4
+
+[[sleeve]]
+use = "quality"
+share = 0.3
+
+[[sleeve]]
+use = "stock_momentum"
+share = 0.3

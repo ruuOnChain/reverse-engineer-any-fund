@@ -1,0 +1,13 @@
+name = "Risk parity"
+description = "Balanced risk in stocks, bonds and commodities. A low fee, because it is mostly beta."
+allocator = "fixed"
+target_vol = 0.10
+max_gross = 6.0
+
+[fees]
+management = 0.005
+performance = 0.0
+
+[[sleeve]]
+use = "risk_parity"
+share = 1.0

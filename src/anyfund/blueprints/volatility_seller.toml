@@ -1,0 +1,17 @@
+name = "Volatility seller"
+description = "Earns small gains by insuring others. Studied here so that you can recognise it, not because it is safe."
+allocator = "fixed"
+target_vol = 0.0
+max_gross = 2.0
+
+[fees]
+management = 0.015
+performance = 0.20
+
+[[sleeve]]
+use = "short_volatility"
+share = 0.8
+
+[[sleeve]]
+use = "basket:bond"
+share = 0.5

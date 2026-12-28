@@ -1,0 +1,27 @@
+name: Propose a strategy
+description: A new word for the vocabulary
+labels: [strategy]
+body:
+  - type: textarea
+    attributes:
+      label: Idea
+      description: Why should it work?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Rules
+      description: Precise enough to code.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Who pays, and when does it fail?
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Source
+      placeholder: Paper, book, or "original"
+  - type: checkboxes
+    attributes:
+      label: Help
+      options:
+        - label: I would like to write it myself

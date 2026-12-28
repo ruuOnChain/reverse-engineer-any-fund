@@ -1,0 +1,25 @@
+name = "Managed futures"
+description = "Diversified trend following with some carry, on index, bond, commodity and currency futures."
+allocator = "risk budget"
+target_vol = 0.12
+max_gross = 10.0
+
+[fees]
+management = 0.015
+performance = 0.20
+
+[[sleeve]]
+use = "time_series_momentum"
+share = 0.4
+
+[[sleeve]]
+use = "channel_breakout"
+share = 0.3
+
+[[sleeve]]
+use = "ewma_crossover"
+share = 0.2
+
+[[sleeve]]
+use = "carry_directional"
+share = 0.1

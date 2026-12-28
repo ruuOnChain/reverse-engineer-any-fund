@@ -1,0 +1,21 @@
+name = "Statistical arbitrage"
+description = "Fast, liquidity-providing equity strategies. Check the capacity and cost results before believing it."
+allocator = "risk budget"
+target_vol = 0.08
+max_gross = 6.0
+
+[fees]
+management = 0.02
+performance = 0.20
+
+[[sleeve]]
+use = "pca_residuals"
+share = 0.4
+
+[[sleeve]]
+use = "short_term_reversal"
+share = 0.3
+
+[[sleeve]]
+use = "pairs_trading"
+share = 0.3

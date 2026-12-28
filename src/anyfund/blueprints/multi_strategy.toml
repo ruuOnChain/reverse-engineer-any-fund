@@ -1,0 +1,37 @@
+name = "Multi-strategy"
+description = "Nine sleeves from different families, equal risk, one netted book and a drawdown brake."
+allocator = "risk budget"
+target_vol = 0.08
+max_gross = 10.0
+drawdown_limit = 0.10
+
+[fees]
+management = 0.02
+performance = 0.20
+
+[[sleeve]]
+use = "time_series_momentum"
+
+[[sleeve]]
+use = "carry_ranked"
+
+[[sleeve]]
+use = "value"
+
+[[sleeve]]
+use = "quality"
+
+[[sleeve]]
+use = "stock_momentum"
+
+[[sleeve]]
+use = "pca_residuals"
+
+[[sleeve]]
+use = "pairs_trading"
+
+[[sleeve]]
+use = "earnings_drift"
+
+[[sleeve]]
+use = "short_volatility"

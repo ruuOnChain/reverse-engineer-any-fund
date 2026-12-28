@@ -1,0 +1,21 @@
+name = "Systematic global macro"
+description = "Carry, trend and a slow risk-parity core across asset classes."
+allocator = "risk budget"
+target_vol = 0.10
+max_gross = 10.0
+
+[fees]
+management = 0.02
+performance = 0.20
+
+[[sleeve]]
+use = "carry_ranked"
+share = 0.35
+
+[[sleeve]]
+use = "time_series_momentum"
+share = 0.35
+
+[[sleeve]]
+use = "risk_parity"
+share = 0.3

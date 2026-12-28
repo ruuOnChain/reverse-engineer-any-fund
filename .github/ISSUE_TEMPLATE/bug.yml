@@ -1,0 +1,18 @@
+name: Something is wrong
+description: A crash, a wrong number or a misleading sentence
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: How can we see it?
+      description: A command or a few lines of code. The synthetic market is ideal, because everyone has it. Please do not paste licensed data.
+      render: python
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Versions
+      placeholder: anyfund 0.1.0, Python 3.12, pandas 2.2

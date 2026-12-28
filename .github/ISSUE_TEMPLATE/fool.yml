@@ -1,0 +1,14 @@
+name: I fooled the engine
+description: A fund with a known recipe that gets a wrong answer
+labels: [blind test]
+body:
+  - type: textarea
+    attributes:
+      label: The fund
+      description: Code that builds the returns, ideally from the synthetic market with a seed.
+      render: python
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: What the engine said, and what is true
+    validations: { required: true }

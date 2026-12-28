@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reverse-engineer-any-fund"
+description = "Give it a fund's returns or holdings. Get back a tested hypothesis of what the fund does, and a clone you can run."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "RuuOnChain" }]
+keywords = ["quant", "hedge-fund", "replication", "factor-models", "backtesting", "13f", "quantitative-finance"]
+classifiers = [
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-xdist", "ruff>=0.5"]
+
+[project.scripts]
+anyfund = "anyfund.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ruuOnChain/reverse-engineer-any-fund"
+
+[tool.setuptools.dynamic]
+version = { attr = "anyfund._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anyfund = ["py.typed", "blueprints/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"docs/build.py" = ["E501"]
