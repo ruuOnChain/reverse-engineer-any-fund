@@ -23,8 +23,8 @@ jobs:
           - { os: macos-latest, python: "3.12" }
           - { os: windows-latest, python: "3.12" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -34,8 +34,8 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]" build
@@ -50,9 +50,10 @@ jobs:
     name: Blind test (small)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -e .
-      - run: anyfund blindtest --seeds 4 --workers 4 | tee -a "$GITHUB_STEP_SUMMARY"
+      - shell: bash  # with pipefail, so that a crash is not hidden by tee
+        run: anyfund blindtest --seeds 4 --workers 4 | tee -a "$GITHUB_STEP_SUMMARY"

@@ -9,7 +9,7 @@ body:
   - type: textarea
     attributes:
       label: How can we see it?
-      description: A command or a few lines of code. The synthetic market is ideal, because everyone has it. Please do not paste licensed data.
+      description: A command or a few lines of code. The synthetic market is ideal, because everyone has it. Give the seed and an end date, e.g. synthetic_market(seed=1, end="2026-12-29"). Please do not paste licensed data.
       render: python
     validations: { required: true }
   - type: input

@@ -53,18 +53,21 @@ def _z(x: np.ndarray) -> np.ndarray:
 
 
 def synthetic_market(
-    years: float = 12, stocks: int = 60, seed: int = 0, strength: float = 1.0, end: str = "2025-12-31"
+    years: float = 12, stocks: int = 60, seed: int = 0, strength: float = 1.0, end: str | None = None
 ) -> Market:
     """Stocks, index futures, bonds, commodities, currencies and a volatility future.
 
     Planted when ``strength`` > 0: asset-class premia, trends, carry, value, quality, stock and sector momentum, low beta,
     short-term reversal, twin convergence, earnings drift, a variance premium and a turn-of-month flow. Volatility
     clusters, crises arrive in regimes and shocks are fat-tailed at any strength.
+
+    ``end`` is the last day, today by default. The shocks depend on the seed only, but month ends move with the calendar.
+    To repeat a result exactly on another day, pass the same ``end`` as well as the same ``seed``.
     """
     rng = np.random.default_rng(seed)
     day = 1 / BARS_PER_YEAR
     n = int(round(years * BARS_PER_YEAR))
-    dates = pd.bdate_range(end=end, periods=n)
+    dates = pd.bdate_range(end=pd.Timestamp(end) if end else pd.Timestamp.today().normalize(), periods=n)
 
     # Regimes: calm most of the time, stress in clusters.
     stress = np.zeros(n, dtype=bool)

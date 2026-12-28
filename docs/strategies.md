@@ -12,27 +12,27 @@ that you can earn it.** To find that out, run `anyfund test <name> --source fold
 
 | Strategy | Family | Planted | Net | Placebo | Honest |
 |---|---|--:|--:|--:|:-:|
-| [channel_breakout](#channel_breakout) | trend | 0.87 | 0.80 | -0.04 | yes |
-| [ewma_crossover](#ewma_crossover) | trend | 0.87 | 0.83 | -0.05 | yes |
-| [time_series_momentum](#time_series_momentum) | trend | 0.91 | 0.81 | -0.08 | yes |
-| [residual_momentum](#residual_momentum) | momentum | 0.62 | 0.54 | -0.05 | yes |
-| [sector_momentum](#sector_momentum) | momentum | 0.37 | 0.26 | 0.02 | yes |
-| [stock_momentum](#stock_momentum) | momentum | 0.61 | 0.53 | -0.06 | yes |
-| [value](#value) | value | 0.57 | 0.49 | -0.06 | yes |
-| [quality](#quality) | quality | 0.46 | 0.38 | -0.07 | yes |
-| [low_beta](#low_beta) | low risk | 0.38 | 0.31 | 0.05 | yes |
-| [minimum_variance](#minimum_variance) | low risk | 0.81 | 0.80 | 0.08 | yes |
+| [channel_breakout](#channel_breakout) | trend | 0.88 | 0.81 | -0.04 | yes |
+| [ewma_crossover](#ewma_crossover) | trend | 0.86 | 0.82 | -0.06 | yes |
+| [time_series_momentum](#time_series_momentum) | trend | 0.91 | 0.80 | -0.09 | yes |
+| [residual_momentum](#residual_momentum) | momentum | 0.61 | 0.53 | -0.05 | yes |
+| [sector_momentum](#sector_momentum) | momentum | 0.38 | 0.27 | 0.01 | yes |
+| [stock_momentum](#stock_momentum) | momentum | 0.61 | 0.53 | -0.07 | yes |
+| [value](#value) | value | 0.56 | 0.49 | -0.06 | yes |
+| [quality](#quality) | quality | 0.46 | 0.39 | -0.06 | yes |
+| [low_beta](#low_beta) | low risk | 0.40 | 0.33 | 0.05 | yes |
+| [minimum_variance](#minimum_variance) | low risk | 0.82 | 0.80 | 0.08 | yes |
 | [short_term_reversal](#short_term_reversal) | reversal | 2.37 | 1.12 | -0.04 | yes |
-| [pairs_trading](#pairs_trading) | relative value | 1.38 | 0.93 | 0.03 | yes |
-| [pca_residuals](#pca_residuals) | relative value | 1.70 | 0.55 | 0.03 | yes |
-| [carry_directional](#carry_directional) | carry | 0.65 | 0.62 | -0.09 | yes |
-| [carry_ranked](#carry_ranked) | carry | 0.66 | 0.62 | -0.13 | yes |
+| [pairs_trading](#pairs_trading) | relative value | 1.28 | 0.84 | 0.07 | yes |
+| [pca_residuals](#pca_residuals) | relative value | 1.70 | 0.56 | 0.02 | yes |
+| [carry_directional](#carry_directional) | carry | 0.65 | 0.62 | -0.10 | yes |
+| [carry_ranked](#carry_ranked) | carry | 0.64 | 0.60 | -0.15 | yes |
 | [short_volatility](#short_volatility) | volatility | 0.96 | 0.94 | -0.06 | yes |
-| [volatility_managed_equity](#volatility_managed_equity) | volatility | 0.98 | 0.97 | -0.01 | yes |
+| [volatility_managed_equity](#volatility_managed_equity) | volatility | 0.97 | 0.96 | -0.01 | yes |
 | [earnings_drift](#earnings_drift) | event | 1.06 | 0.75 | 0.00 | yes |
-| [dual_momentum](#dual_momentum) | allocation | 0.95 | 0.94 | -0.04 | yes |
+| [dual_momentum](#dual_momentum) | allocation | 0.94 | 0.93 | -0.10 | yes |
 | [risk_parity](#risk_parity) | allocation | 0.72 | 0.72 | -0.08 | yes |
-| [turn_of_month](#turn_of_month) | seasonal | 0.79 | 0.69 | -0.04 | yes |
+| [turn_of_month](#turn_of_month) | seasonal | 0.81 | 0.71 | -0.04 | yes |
 
 The standard error of each placebo number is about 0.08. *Honest* means that the strategy earns with the effect and stays within 2.5 standard errors of zero without it.
 

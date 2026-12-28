@@ -11,6 +11,7 @@ If the evidence is not there, the answer is "I don't know".
 [![Python](https://img.shields.io/badge/python-3.11+-14161A?logo=python&logoColor=white)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-14161A)](LICENSE)
 [![API keys](https://img.shields.io/badge/API_keys-none-257DE0)](docs/bring-your-data.md)
+[![Follow on X](https://img.shields.io/badge/follow-@RuuOnChain-14161A?logo=x&logoColor=white)](https://x.com/RuuOnChain)
 
 **[How it works](docs/how-it-works.md)** · **[Blind test](docs/blind-test.md)** · **[Fund playbooks](docs/playbooks.md)** · **[Strategies](docs/strategies.md)** · **[Bring your data](docs/bring-your-data.md)** · **[Contribute](CONTRIBUTING.md)**
 
@@ -26,46 +27,59 @@ anyfund demo multi_strategy --html report.html
 
 This builds a made-up fund with nine hidden strategies, passes only its monthly net returns to the engine, and compares the answer with the truth. No data and no keys needed.
 
+![The top of a dossier: verdict, key figures and the ingredients that explain the fund](docs/assets/dossier.png)
+
+The clone then has to trade forward, on months that it has not seen:
+
+![A fund and its clone, growth over cash](docs/assets/clone.svg)
+
+<details>
+<summary><b>The same dossier as text, with the truth at the end</b></summary>
+
 <!-- demo -->
 ```text
 ==============================================================================
-  Multi-strategy   2015-08 to 2025-12   REPLICABLE
+  Multi-strategy   2016-08 to 2026-12   REPLICABLE
 ==============================================================================
-  over cash: 16.9% a year, vol 7.0%, Sharpe 2.39 (t=7.1), worst drawdown -8%
+  over cash: 16.3% a year, vol 6.7%, Sharpe 2.41 (t=7.0), worst drawdown -7%
 
   - A clone built only from past data reproduces most of this fund's monthly
     swings.
-  - Known ingredients explain 87% of the monthly variance. In scrambled
-    returns the same search almost always finds nothing (p=0.003).
-  - carry_directional: weight +0.19 (t=9.0), 16% of the variance. Chosen in
-    43% of resampled histories, its family in 100%. Hard to tell apart from
-    carry_ranked.
-  - time_series_momentum: weight +0.25 (t=8.5), 15% of the variance. Chosen
-    in 74% of resampled histories, its family in 82%. Hard to tell apart
+  - Known ingredients explain 90% of the monthly variance. Scrambled returns
+    reach 7% or more only 5% of the time (p=0.003).
+  - time_series_momentum: weight +0.25 (t=10.0), 17% of the variance. Chosen
+    in 75% of resampled histories, its family in 94%. Hard to tell apart
     from channel_breakout, ewma_crossover.
-  - stock_momentum: weight +0.24 (t=9.3), 12% of the variance. Chosen in 83%
-    of resampled histories, its family in 91%. Hard to tell apart from
+  - value: weight +0.21 (t=12.5), 16% of the variance. Chosen in 99% of
+    resampled histories, its family in 99%.
+  - carry_ranked: weight +0.21 (t=13.3), 13% of the variance. Chosen in 82%
+    of resampled histories, its family in 97%. Hard to tell apart from
+    carry_directional.
+  - pca_residuals: weight +0.20 (t=11.1), 13% of the variance. Chosen in 99%
+    of resampled histories, its family in 100%.
+  - stock_momentum: weight +0.20 (t=10.2), 11% of the variance. Chosen in
+    71% of resampled histories, its family in 78%. Hard to tell apart from
     residual_momentum.
-  - value: weight +0.21 (t=10.2), 11% of the variance. Chosen in 96% of
-    resampled histories, its family in 96%.
-  - pca_residuals: weight +0.17 (t=6.7), 9% of the variance. Chosen in 91%
+  - quality: weight +0.22 (t=9.2), 9% of the variance. Chosen in 95% of
+    resampled histories, its family in 95%.
+  - earnings_drift: weight +0.22 (t=8.0), 7% of the variance. Chosen in 87%
+    of resampled histories, its family in 87%.
+  - pairs_trading: weight +0.21 (t=11.2), 5% of the variance. Chosen in 90%
     of resampled histories, its family in 100%.
-  - pairs_trading: weight +0.25 (t=9.3), 9% of the variance. Chosen in 99%
-    of resampled histories, its family in 100%.
-  - quality: weight +0.20 (t=5.9), 7% of the variance. Chosen in 90% of
-    resampled histories, its family in 90%.
-  - earnings_drift: weight +0.21 (t=6.4), 6% of the variance. Chosen in 73%
-    of resampled histories, its family in 73%.
-  - Out of sample (7.3 years) the clone reproduces 82% of the variance,
-    correlation 0.93.
-  - The fund beat its clone by 4.6% a year (t=4.0). That part is skill,
+  - Exposures drift (p=0.048). The largest move is earnings_drift, +0.20 to
+    +0.27.
+  - Out of sample (7.3 years) the clone reproduces 79% of the variance,
+    correlation 0.91.
+  - The fund beat its clone by 5.8% a year (t=3.9). That part is skill,
     luck, cheaper trading, or an ingredient we do not know.
 
   The truth: time_series_momentum, carry_ranked, value, quality, stock_momentum, pca_residuals, pairs_trading, earnings_drift, short_volatility
 ```
 <!-- /demo -->
 
-![A fund and its clone, growth over cash](docs/assets/clone.svg)
+Synthetic markets run up to today, so your numbers will differ a little from this saved run.
+
+</details>
 
 ## We grade ourselves
 
@@ -79,10 +93,12 @@ including funds that *cannot* be solved.
 |---|---|--:|
 | Library strategies, no noise, fees known | find a clone, and name at least half of its strategy families | **100%** |
 | Different parameters, 30% noise, hidden 2 and 20 fees | find a clone, and name at least half of its strategy families | **94%** |
-| The same, and the manager smooths the returns | find a clone, and name at least half of its strategy families | **90%** |
-| Changes to another recipe halfway | date the change to within a year | **84%** |
+| The same, and the manager smooths the returns | find a clone, and name at least half of its strategy families | **89%** |
+| Changes to another recipe halfway | date the change to within a year | **74%** |
 | Uses a strategy that the engine has never seen | not claim a clone | **98%** |
 | Pure luck with a good Sharpe ratio | not claim a clone | **100%** |
+
+Margin of error: up to ±7 points.
 <!-- /scoreboard -->
 
 [All results, including the mistakes](docs/blind-test.md). The mock funds and their market are synthetic, so expect lower scores on real funds.
@@ -116,6 +132,17 @@ dossier.positions(market)           # what the clone would hold today
 
 The library contains 21 strategies that funds actually use. Each one runs on *your* market with *your* costs and becomes a return stream. Together they are a **vocabulary**, and the engine
 looks for the shortest sentence that describes the fund.
+
+```mermaid
+flowchart LR
+    P[Your prices] --> S[21 strategies] --> V[Vocabulary]
+    F[Fund returns] --> C[Undo fees,<br>measure smoothing] --> E[Search]
+    V --> E
+    E --> D{Better than<br>a placebo?}
+    D -- no --> U[Unexplained]
+    D -- yes --> W[Clone trades<br>unseen months]
+    W --> O[Dossier] --> B[Blueprint<br>you can run]
+```
 
 So an explanation is always something you can trade. And **each strategy somebody contributes lets everyone recognise one more kind of fund.**
 
@@ -166,6 +193,8 @@ Nobody can promise that, and you should close any repository that does. What we 
 The fastest way to improve this project is to **[fool the engine](CONTRIBUTING.md#fool-the-engine)**: build a fund that gets a confident wrong answer, and send it in. You can also
 [add a strategy](docs/write-a-strategy.md), or publish the first [case file](cases/README.md) on a real fund.
 
+Questions, results or a fund you want explained? Open an issue, or find me on X: **[@RuuOnChain](https://x.com/RuuOnChain)**.
+
 Looking for more strategies? See the sister project [101 Quant Strategies](https://github.com/ruuOnChain/101-Quant-Strategies).
 
 ## Disclaimer
@@ -175,4 +204,4 @@ Looking for more strategies? See the sister project [101 Quant Strategies](https
 A dossier is a statistical hypothesis based on returns or public filings. It is not a statement of fact about any fund or manager, and this project is not affiliated with any fund. Backtests and
 simulations are not live results. Trading can cost you everything you invest, and leverage, short selling and volatility strategies can cost you more. Your decisions are your own.
 
-[MIT License](LICENSE) · Created by RuuOnChain
+[MIT License](LICENSE) · Created by [RuuOnChain](https://x.com/RuuOnChain)

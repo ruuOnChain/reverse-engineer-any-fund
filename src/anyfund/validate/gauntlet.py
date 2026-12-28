@@ -122,7 +122,7 @@ class LabResult(NamedTuple):
         return self.planted_gross > 0.1 and abs(self.placebo_gross) < 2.5 * self.placebo_error
 
 
-def lab(names: list[str], seeds: int = 8, years: float = 12) -> list[LabResult]:
+def lab(names: list[str], seeds: int = 8, years: float = 12, end: str | None = None) -> list[LabResult]:
     """Run strategies in synthetic markets with and without the effects they claim to harvest.
 
     A strategy that earns in the placebo market has a bug or a leak. One that does not earn in the planted market does not
@@ -130,7 +130,7 @@ def lab(names: list[str], seeds: int = 8, years: float = 12) -> list[LabResult]:
     """
     rows = {n: [] for n in names}
     for seed in range(seeds):
-        on, off = (synthetic_market(years=years, seed=seed, strength=x) for x in (1.0, 0.0))
+        on, off = (synthetic_market(years=years, seed=seed, strength=x, end=end) for x in (1.0, 0.0))
         for n in names:
             a, b = get(n).backtest(on).summary(), get(n).backtest(off).summary()
             rows[n].append((a.sharpe, a.gross_sharpe, b.gross_sharpe))

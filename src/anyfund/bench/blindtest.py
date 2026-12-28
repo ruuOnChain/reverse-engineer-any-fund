@@ -6,6 +6,7 @@ including funds that cannot be solved. The tiers get harder on purpose, and the 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import partial
 
 import numpy as np
 import pandas as pd
@@ -167,9 +168,9 @@ def grade(case: Case, d: Dossier, family: dict[str, str]) -> Grade:
                  " + ".join(dict.fromkeys(i.word for p in parts for i in p.ingredients)) or "nothing")
 
 
-def exam(seed: int, per_tier: int = 4, tiers=tuple(TIERS), years: float = 12) -> list[Grade]:
+def exam(seed: int, per_tier: int = 4, tiers=tuple(TIERS), years: float = 12, end: str | None = None) -> list[Grade]:
     """One market, ``per_tier`` funds in every tier."""
-    market = synthetic_market(years=years, seed=1000 + seed)
+    market = synthetic_market(years=years, seed=1000 + seed, end=end)
     full = build_vocabulary(market)
     out = []
     for t, tier in enumerate(tiers):
@@ -181,16 +182,17 @@ def exam(seed: int, per_tier: int = 4, tiers=tuple(TIERS), years: float = 12) ->
     return out
 
 
-def blind_test(seeds: int = 12, per_tier: int = 4, workers: int = 1, first_seed: int = 0) -> pd.DataFrame:
+def blind_test(seeds: int = 12, per_tier: int = 4, workers: int = 1, first_seed: int = 0,
+               end: str | None = None) -> pd.DataFrame:
     """All grades, one row per fund. Seeds are independent, so they can run in parallel."""
     todo = range(first_seed, first_seed + seeds)
     if workers > 1:
         from concurrent.futures import ProcessPoolExecutor
 
         with ProcessPoolExecutor(workers) as pool:
-            parts = list(pool.map(exam, todo, [per_tier] * seeds))
+            parts = list(pool.map(partial(exam, per_tier=per_tier, end=end), todo))
     else:
-        parts = [exam(s, per_tier) for s in todo]
+        parts = [exam(s, per_tier, end=end) for s in todo]
     return pd.DataFrame([g for p in parts for g in p])
 
 

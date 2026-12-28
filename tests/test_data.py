@@ -87,3 +87,9 @@ def test_compound_lines_up_calendars():
 def test_synthetic_market_is_reproducible():
     a, b = synthetic_market(years=2, seed=4), synthetic_market(years=2, seed=4)
     assert a.prices.equals(b.prices) and not a.prices.equals(synthetic_market(years=2, seed=5).prices)
+
+
+def test_synthetic_market_ends_today_unless_told_otherwise():
+    today = pd.Timestamp.today().normalize()
+    assert 0 <= (today - synthetic_market(years=1, stocks=12).dates[-1]).days <= 3, "weekends roll back to Friday"
+    assert open_market("synthetic:years=1,stocks=12,end=2020-06-30").dates[-1] == pd.Timestamp("2020-06-30")

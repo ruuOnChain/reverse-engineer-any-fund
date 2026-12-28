@@ -77,4 +77,6 @@ Values are used as filed, and only as weights, so the change from thousands to d
 4. **Price indices instead of total return.** Leaves out dividends, and blames the strategy.
 5. **Mixed closing times.** Tokyo closes before New York opens. The default one-day delay between signal and fill covers most of this.
 
-The library checks for unsorted dates, duplicates, non-positive prices and unknown classes. It cannot detect any of the five above.
+6. **Half a month.** If prices stop on the 12th, that month cannot be compared with the fund's full month. End prices at a month end.
+
+The library checks for unsorted dates, duplicates, non-positive prices and unknown classes. It cannot detect any of the six above.

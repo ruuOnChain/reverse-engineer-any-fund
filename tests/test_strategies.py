@@ -102,11 +102,11 @@ def test_rank_book_is_neutral():
 
 
 def test_effects_pay_only_where_they_were_planted():
-    results = lab(["time_series_momentum", "value", "short_term_reversal", "carry_ranked"], seeds=3, years=10)
+    results = lab(["time_series_momentum", "value", "short_term_reversal", "carry_ranked"], seeds=3, years=10, end="2026-12-29")
     assert all(r.honest for r in results), results
 
 
 def test_placebo_market_has_no_drift():
-    m = synthetic_market(years=30, stocks=30, seed=1, strength=0)
+    m = synthetic_market(years=30, stocks=30, seed=1, strength=0, end="2026-12-29")
     t = m.excess.mean() / m.excess.std() * np.sqrt(len(m))
     assert abs(t.drop("VOL_FUT").mean()) < 1 and t.abs().max() < 4

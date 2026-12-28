@@ -27,6 +27,7 @@ anyfund = "anyfund.cli:main"
 
 [project.urls]
 Repository = "https://github.com/ruuOnChain/reverse-engineer-any-fund"
+Author = "https://x.com/RuuOnChain"
 
 [tool.setuptools.dynamic]
 version = { attr = "anyfund._version.__version__" }

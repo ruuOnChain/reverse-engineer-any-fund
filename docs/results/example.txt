@@ -1,34 +1,36 @@
 ==============================================================================
-  Multi-strategy   2015-08 to 2025-12   REPLICABLE
+  Multi-strategy   2016-08 to 2026-12   REPLICABLE
 ==============================================================================
-  over cash: 16.9% a year, vol 7.0%, Sharpe 2.39 (t=7.1), worst drawdown -8%
+  over cash: 16.3% a year, vol 6.7%, Sharpe 2.41 (t=7.0), worst drawdown -7%
 
   - A clone built only from past data reproduces most of this fund's monthly
     swings.
-  - Known ingredients explain 87% of the monthly variance. In scrambled
-    returns the same search almost always finds nothing (p=0.003).
-  - carry_directional: weight +0.19 (t=9.0), 16% of the variance. Chosen in
-    43% of resampled histories, its family in 100%. Hard to tell apart from
-    carry_ranked.
-  - time_series_momentum: weight +0.25 (t=8.5), 15% of the variance. Chosen
-    in 74% of resampled histories, its family in 82%. Hard to tell apart
+  - Known ingredients explain 90% of the monthly variance. Scrambled returns
+    reach 7% or more only 5% of the time (p=0.003).
+  - time_series_momentum: weight +0.25 (t=10.0), 17% of the variance. Chosen
+    in 75% of resampled histories, its family in 94%. Hard to tell apart
     from channel_breakout, ewma_crossover.
-  - stock_momentum: weight +0.24 (t=9.3), 12% of the variance. Chosen in 83%
-    of resampled histories, its family in 91%. Hard to tell apart from
+  - value: weight +0.21 (t=12.5), 16% of the variance. Chosen in 99% of
+    resampled histories, its family in 99%.
+  - carry_ranked: weight +0.21 (t=13.3), 13% of the variance. Chosen in 82%
+    of resampled histories, its family in 97%. Hard to tell apart from
+    carry_directional.
+  - pca_residuals: weight +0.20 (t=11.1), 13% of the variance. Chosen in 99%
+    of resampled histories, its family in 100%.
+  - stock_momentum: weight +0.20 (t=10.2), 11% of the variance. Chosen in
+    71% of resampled histories, its family in 78%. Hard to tell apart from
     residual_momentum.
-  - value: weight +0.21 (t=10.2), 11% of the variance. Chosen in 96% of
-    resampled histories, its family in 96%.
-  - pca_residuals: weight +0.17 (t=6.7), 9% of the variance. Chosen in 91%
+  - quality: weight +0.22 (t=9.2), 9% of the variance. Chosen in 95% of
+    resampled histories, its family in 95%.
+  - earnings_drift: weight +0.22 (t=8.0), 7% of the variance. Chosen in 87%
+    of resampled histories, its family in 87%.
+  - pairs_trading: weight +0.21 (t=11.2), 5% of the variance. Chosen in 90%
     of resampled histories, its family in 100%.
-  - pairs_trading: weight +0.25 (t=9.3), 9% of the variance. Chosen in 99%
-    of resampled histories, its family in 100%.
-  - quality: weight +0.20 (t=5.9), 7% of the variance. Chosen in 90% of
-    resampled histories, its family in 90%.
-  - earnings_drift: weight +0.21 (t=6.4), 6% of the variance. Chosen in 73%
-    of resampled histories, its family in 73%.
-  - Out of sample (7.3 years) the clone reproduces 82% of the variance,
-    correlation 0.93.
-  - The fund beat its clone by 4.6% a year (t=4.0). That part is skill,
+  - Exposures drift (p=0.048). The largest move is earnings_drift, +0.20 to
+    +0.27.
+  - Out of sample (7.3 years) the clone reproduces 79% of the variance,
+    correlation 0.91.
+  - The fund beat its clone by 5.8% a year (t=3.9). That part is skill,
     luck, cheaper trading, or an ingredient we do not know.
 
   The truth: time_series_momentum, carry_ranked, value, quality, stock_momentum, pca_residuals, pairs_trading, earnings_drift, short_volatility

@@ -8,7 +8,7 @@ from anyfund.bench import TIERS, exam, scoreboard
 def board():
     import pandas as pd
 
-    return scoreboard(pd.DataFrame(exam(seed=500, per_tier=5)))
+    return scoreboard(pd.DataFrame(exam(seed=500, per_tier=5, end="2026-12-29")))
 
 
 def test_every_tier_is_graded(board):

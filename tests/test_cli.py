@@ -23,7 +23,7 @@ def test_errors_are_sentences(capsys):
 
 def test_full_loop(capsys, tmp_path):
     """Run a fund, investigate its returns, write the recipe, run the recipe."""
-    source = "synthetic:seed=2,years=8,stocks=30"
+    source = "synthetic:seed=2,years=8,stocks=30,end=2026-12-29"
     assert run(capsys, "run", "global_macro", "--source", source, "--returns", tmp_path / "r.csv")[0] == 0
     code, out, _ = run(capsys, "investigate", tmp_path / "r.csv", "--source", source, "--fees", "2,20", "--html",
                        tmp_path / "d.html", "--json", tmp_path / "d.json", "--blueprint", tmp_path / "b.toml")

@@ -123,12 +123,13 @@ def save_market(market: Market, path: str | os.PathLike) -> Path:
 
 @register_source("synthetic")
 class Synthetic:
-    """'synthetic' or 'synthetic:seed=3,years=15,strength=0'."""
+    """'synthetic' or 'synthetic:seed=3,years=15,strength=0,end=2026-12-29'. Ends today unless told otherwise."""
 
     def __init__(self, arg: str = "", **kwargs):
         for pair in filter(None, arg.split(",")):
             key, _, value = pair.partition("=")
-            kwargs[key.strip()] = float(value) if "." in value else int(value)
+            key = key.strip()
+            kwargs[key] = value.strip() if key == "end" else float(value) if "." in value else int(value)
         self.kwargs = kwargs
 
     def load(self) -> Market:

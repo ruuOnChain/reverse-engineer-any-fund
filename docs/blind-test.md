@@ -4,22 +4,24 @@
 Nobody can check a claim like "we reverse engineered fund X", because the fund will not confirm it. So the engine is graded on funds
 that we built ourselves. Each has a known recipe. The engine receives monthly net returns, and nothing else.
 
-960 funds, 160 per tier. 40 markets, none of which was used while the engine was developed.
+960 funds, 160 per tier. 40 markets with data up to 2026-12-29, none of which was used while the engine was developed.
 
 ![Share of right answers by tier](assets/blind-test.svg)
 
-| Tier | What makes it hard | Right answer | Families found | Families right | Clone tracking | Best possible |
-|---|---|--:|--:|--:|--:|--:|
-| textbook | The fund uses strategies exactly as the library writes them. Fees are known. No noise. | 100% | 100% | 82% | 100% | 100% |
-| realistic | Different parameters than the library, 30% of variance is private noise, 2 and 20 charged and not told. | 94% | 84% | 92% | 53% | 70% |
-| smoothed | Realistic, and the manager reports 60% of a month now, 25% next month and 15% the month after. | 90% | 84% | 89% | 50% | 70% |
-| switcher | Realistic noise, and halfway through its life the fund changes to a different recipe. | 84% | 69% | 91% | 25% | 70% |
-| unknown | The main ingredient has been removed from the vocabulary. The right answer is 'I do not know'. | 98% | n/a | n/a | 0% | 70% |
-| noise | Pure luck with a Sharpe ratio near 1. There is nothing to find. | 100% | n/a | n/a | 0% | 0% |
+| Tier | What makes it hard | Right answer | Margin | Families found | Families right | Clone tracking | Best possible |
+|---|---|--:|--:|--:|--:|--:|--:|
+| textbook | The fund uses strategies exactly as the library writes them. Fees are known. No noise. | 100% | ±0 | 100% | 85% | 100% | 100% |
+| realistic | Different parameters than the library, 30% of variance is private noise, 2 and 20 charged and not told. | 94% | ±4 | 84% | 94% | 52% | 70% |
+| smoothed | Realistic, and the manager reports 60% of a month now, 25% next month and 15% the month after. | 89% | ±5 | 84% | 88% | 49% | 70% |
+| switcher | Realistic noise, and halfway through its life the fund changes to a different recipe. | 74% | ±7 | 69% | 91% | 24% | 70% |
+| unknown | The main ingredient has been removed from the vocabulary. The right answer is 'I do not know'. | 98% | ±2 | n/a | n/a | 0% | 70% |
+| noise | Pure luck with a Sharpe ratio near 1. There is nothing to find. | 100% | ±0 | n/a | n/a | 0% | 0% |
 
 **Right answer** depends on the tier. For the first three: the fund is called replicable or partly replicable, and at least half of
 its strategy families are named. For *switcher*: the change is dated to within a year. For *unknown* and *noise*: the engine does
 **not** claim to have replicated the fund.
+**Margin** is the 95% margin of error, allowing for funds that share a market. A margin of 0 means no mistake in this sample, not that
+mistakes are impossible.
 **Families found** is the share of true families that were named. **Families right** is the share of named families that are true.
 **Clone tracking** is the median share of monthly variance that the clone reproduced in months it had not seen. **Best possible** is
 the share that is not private noise.
@@ -28,19 +30,22 @@ the share that is not private noise.
 
 | Tier | Replicable | Partly replicable | Unstable | Unexplained |
 |---|--:|--:|--:|--:|
-| noise | 0% | 0% | 3% | 97% |
-| realistic | 59% | 38% | 3% | 1% |
-| smoothed | 50% | 43% | 7% | 0% |
-| switcher | 8% | 63% | 28% | 1% |
 | textbook | 100% | 0% | 0% | 0% |
-| unknown | 0% | 2% | 40% | 58% |
+| realistic | 56% | 41% | 2% | 1% |
+| smoothed | 47% | 45% | 8% | 0% |
+| switcher | 6% | 66% | 26% | 2% |
+| unknown | 0% | 2% | 37% | 61% |
+| noise | 0% | 0% | 4% | 96% |
 
 A clone claim about pure luck, or about a fund whose main ingredient is missing from the vocabulary, is the most harmful mistake.
-It happened in 0% and 2% of those funds.
+It happened in 0 and 4 of 160 funds.
 
-The engine says that the recipe changed for 91% of the funds that did change. For *realistic* funds, which did
-not, it says so in 9%, and for *smoothed* funds in 7%.
+The engine says that the recipe changed for 85% of the funds that did change. For *realistic* funds, which did
+not, it says so in 8%, and for *smoothed* funds in 8%.
 A reported change is a reason to look closer, not a fact.
+
+The *switcher* score is the least stable one. With the same funds and four different end dates, it ranged from 74% to
+86%, with an average of 78%. The table above shows the run that ends on 2026-12-29, whatever it says.
 
 ## How small an ingredient can it find?
 
@@ -48,10 +53,10 @@ Share of ingredients whose family was named, in the *realistic* and *smoothed* t
 
 | Size of the ingredient, as a share of the fund | Found | Cases |
 |---|--:|--:|
-| up to 10% | 20% | 40 |
-| 10% to 20% | 58% | 183 |
-| 20% to 30% | 84% | 219 |
-| 30% to 50% | 94% | 273 |
+| up to 10% | 22% | 40 |
+| 10% to 20% | 59% | 183 |
+| 20% to 30% | 83% | 219 |
+| 30% to 50% | 92% | 273 |
 | 50% to 100% | 98% | 171 |
 
 If a dossier does not mention something, that only means that it is not a large part of the fund.
@@ -61,13 +66,13 @@ If a dossier does not mention something, that only means that it is not a large 
 | Truth | Answer | Verdict |
 |---|---|---|
 | pairs_trading 78% + time_series_momentum 22% | nothing | unexplained |
+| earnings_drift 16% + pca_residuals 57% + volatility_managed_equity 27% | stock_momentum + short_term_reversal + time_series_momentum + volatility_managed_equity | partly replicable |
 | quality 9% + dual_momentum 27% + earnings_drift 14% + pairs_trading 12% + basket:stock 39% | basket:stock | replicable |
-| earnings_drift 16% + pca_residuals 57% + volatility_managed_equity 27% | volatility_managed_equity + short_term_reversal | unstable |
-| time_series_momentum 26% + minimum_variance 10% + volatility_managed_equity 22% + short_volatility 42% | short_volatility | replicable |
+| time_series_momentum 24% + ewma_crossover 25% + pca_residuals 24% + stock_momentum 8% + basket:equity 18% | ewma_crossover + risk_parity + short_term_reversal + minimum_variance | replicable |
+| time_series_momentum 26% + minimum_variance 10% + volatility_managed_equity 22% + short_volatility 42% | short_volatility | partly replicable |
 | pairs_trading 100% | pairs_trading | unstable |
-| stock_momentum 14% + low_beta 44% + pca_residuals 22% + channel_breakout 12% + basket:stock 9% | low_beta + channel_breakout + stock_momentum + pca_residuals | unstable |
-| sector_momentum 23% + carry_directional 11% + pairs_trading 28% + short_term_reversal 26% + basket:stock 12% | sector_momentum + short_term_reversal + minimum_variance | unstable |
-| pca_residuals 100% | pca_residuals + short_term_reversal | unstable |
+| sector_momentum 23% + carry_directional 11% + pairs_trading 28% + short_term_reversal 26% + basket:stock 12% | stock_momentum + minimum_variance | unstable |
+| pca_residuals 100% | pca_residuals | unstable |
 
 ## What this test does not show
 
